@@ -1,5 +1,5 @@
 // The menu bar. Every item either talks to the page through send(id) or to the app through act.
-import { app, Menu, MenuItem, shell } from 'electron';
+import { app, Menu, shell } from 'electron';
 
 const mac = process.platform === 'darwin';
 const FILES = mac ? 'Finder' : process.platform === 'win32' ? 'Explorer' : 'Files';
@@ -44,7 +44,7 @@ const TICK = {
   'mode sch': (s) => s.mode === 'sch',
 };
 
-export function buildMenu({ send, act }) {
+export function buildMenu({ send, act, recents }) {
   const item = (id, label, accelerator, more = {}) => ({ id, label, accelerator, click: () => send(id), ...more });
   // Single letters belong to the page, the menu only shows them. A Mac would take them away even from
   // somebody typing in a search field, so there they are left out and show when the pointer rests on the item.
@@ -53,6 +53,11 @@ export function buildMenu({ send, act }) {
       ? item(id, label, undefined, { toolTip: `Press ${letter.replace('+', ' and ')}`, ...more })
       : item(id, label, letter, { registerAccelerator: false, ...more });
   const line = { type: 'separator' };
+  const recent = recents.map((r) => ({
+    label: r.title,
+    sublabel: mac ? undefined : r.root,
+    click: () => act.again(r.root),
+  }));
 
   return Menu.buildFromTemplate([
     ...(mac
@@ -85,9 +90,12 @@ export function buildMenu({ send, act }) {
         },
         ...(mac ? [] : [{ label: 'Open Folder…', accelerator: 'CmdOrCtrl+Shift+O', click: () => act.open('folder') }]),
         {
-          id: 'recent',
           label: 'Open Recent',
-          submenu: [{ id: 'clear', label: 'Clear Menu', click: () => act.forget() }],
+          submenu: [
+            ...recent,
+            ...(recent.length ? [line] : []),
+            { label: 'Clear Menu', enabled: recent.length > 0, click: () => act.forget() },
+          ],
         },
         {
           id: 'add',
@@ -148,8 +156,7 @@ export function buildMenu({ send, act }) {
         line,
         key('side', 'Side Panel', 'P', { type: 'checkbox' }),
         item('inch', 'Inches', undefined, { type: 'checkbox' }),
-        line,
-        { role: 'togglefullscreen' },
+        ...(mac ? [] : [line, { role: 'togglefullscreen' }]), // macOS puts its own full screen item here
         ...(app.isPackaged ? [] : [line, { role: 'reload' }, { role: 'toggleDevTools' }]),
       ],
     },
@@ -193,23 +200,6 @@ export function buildMenu({ send, act }) {
       ],
     },
   ]);
-}
-
-/**
- * Lists the recent projects in the menu that is already there. A Mac adds a second full screen item
- * whenever an app sets a new menu, so this one is set once and only changed from then on.
- */
-export function showRecents(menu, recents, again) {
-  const list = menu.getMenuItemById('recent').submenu;
-  const key = JSON.stringify(recents.map((r) => [r.root, r.title]));
-  if (list.shown === key) return;
-  list.shown = key;
-  const clear = menu.getMenuItemById('clear');
-  for (const i of list.items) if (i !== clear) i.visible = false; // items cannot be taken out again
-  clear.enabled = recents.length > 0;
-  if (!recents.length) return;
-  const items = recents.map((r) => ({ label: r.title, toolTip: r.root, click: () => again(r.root) }));
-  [...items, { type: 'separator' }].forEach((i, n) => list.insert(n, new MenuItem(i)));
 }
 
 export function applyState(menu, s) {

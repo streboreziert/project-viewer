@@ -6,7 +6,7 @@ import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { look, Rooms, stat } from './disk.js';
 import { findLibrary, findModel } from './kicad.js';
-import { applyState, buildMenu, showRecents } from './menu.js';
+import { applyState, buildMenu } from './menu.js';
 import { State } from './state.js';
 
 const mac = process.platform === 'darwin';
@@ -114,13 +114,11 @@ function gone(root) {
 }
 
 function menus() {
-  if (menu && mac) return showRecents(menu, state.data.recents.slice(0, 10), act.again);
   const send = (id) => {
     win?.webContents.send('do', id);
     setImmediate(() => applyState(menu, page)); // a click flips a tick by itself, the page decides what is true
   };
-  menu = buildMenu({ send, act });
-  showRecents(menu, state.data.recents.slice(0, 10), act.again);
+  menu = buildMenu({ send, act, recents: state.data.recents.slice(0, 10) });
   Menu.setApplicationMenu(menu);
   applyState(menu, page);
 }
