@@ -307,7 +307,7 @@ function answers() {
     return '';
   });
   answer('full', () => act.full());
-  answer('menu', () => menu.popup({ window: win }));
+  answer('menu', () => menu.popup({ window: win, x: 8, y: 40 })); // right under its button
   ipcMain.on('tell', (e, s) => {
     if (e.senderFrame?.url !== PAGE) return;
     page = s;
