@@ -24,7 +24,7 @@ go to System Settings, Privacy & Security, and click Open Anyway. On Windows, cl
 
 ## What it opens
 
-|                        |                                                                        |
+| Kind                   | Formats                                                                |
 | ---------------------- | ---------------------------------------------------------------------- |
 | Models                 | STEP, IGES, BREP, FreeCAD, STL, 3MF, OBJ, PLY, VRML, GLB, FBX, Collada |
 | Boards                 | KiCad boards and schematics, Gerber and drill files                    |

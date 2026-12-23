@@ -381,8 +381,10 @@ class App {
     if (v && this.model) this.vp.goView(v, this.model.bounds());
   }
   step(d) {
-    const n = this.tabs.length;
-    if (n) this.go(this.tabs[(this.tabs.indexOf(this.cur) + d + n) % n]);
+    // the start page counts as standing after the last tab
+    const n = this.tabs.length,
+      i = this.cur ? this.tabs.indexOf(this.cur) : d > 0 ? -1 : n;
+    if (n) this.go(this.tabs[(i + d + n) % n]);
   }
   findInSheet() {
     this.preview.inp?.select();
@@ -3614,6 +3616,7 @@ class App {
         return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'o') {
+        if (desk) return; // the menu bar opens files there
         e.preventDefault();
         this.startEl.querySelector('.bt:nth-child(2)')?.click();
         return;

@@ -7,7 +7,6 @@ const HOME = 'https://github.com/streboreziert/project-viewer';
 
 /** When an item can be used, by what the page says is open. */
 const WHEN = {
-  close: (s) => s.tab,
   add: (s) => s.tab && s.model,
   html: (s) => s.model || s.sheet,
   picture: (s) => s.model || s.sheet,
@@ -29,8 +28,8 @@ const WHEN = {
   'mode build': (s) => s.parts,
   'mode layers': (s) => s.board,
   'mode sch': (s) => s.sch,
-  prev: (s) => s.tabs > 1,
-  next: (s) => s.tabs > 1,
+  prev: (s) => s.tabs > (s.tab ? 1 : 0),
+  next: (s) => s.tabs > (s.tab ? 1 : 0),
 };
 const TICK = {
   ortho: (s) => s.isOrtho,
@@ -47,8 +46,12 @@ const TICK = {
 
 export function buildMenu({ send, act, recents }) {
   const item = (id, label, accelerator, more = {}) => ({ id, label, accelerator, click: () => send(id), ...more });
-  // single letters belong to the page, the menu only shows them
-  const key = (id, label, letter, more = {}) => item(id, label, letter, { registerAccelerator: false, ...more });
+  // Single letters belong to the page, the menu only shows them. A Mac would take them away even from
+  // somebody typing in a search field, so there they are left out and show when the pointer rests on the item.
+  const key = (id, label, letter, more = {}) =>
+    mac
+      ? item(id, label, undefined, { toolTip: `Press ${letter.replace('+', ' and ')}`, ...more })
+      : item(id, label, letter, { registerAccelerator: false, ...more });
   const line = { type: 'separator' };
   const recent = recents.map((r) => ({
     label: r.title,

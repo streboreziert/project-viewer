@@ -93,7 +93,7 @@ const act = {
     menus();
     win?.webContents.send('do', 'recents');
   },
-  close: () => (page.tab ? win?.webContents.send('do', 'close') : win?.close()),
+  close: () => (page.tabs ? win?.webContents.send('do', 'close') : win?.close()),
   library: async () => {
     show();
     const r = await dialog.showOpenDialog(win, {

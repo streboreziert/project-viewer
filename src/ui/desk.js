@@ -43,7 +43,7 @@ export class Desk {
       share = app.shares?.();
     const on = {
       new: () => app.go(null),
-      close: () => app.cur && app.close(app.cur),
+      close: () => (app.cur ? app.close(app.cur) : app.step(-1)),
       reveal: () => this.file && desk.reveal(this.file),
       start: () => this.file && start(this.file),
       find: () => (V ? app.findInSheet() : app.findPart()),

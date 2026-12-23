@@ -92,6 +92,22 @@ test('menus follow what is open', async () => {
   assert.deepEqual(await item('mode sch'), { enabled: true, checked: false });
   assert.deepEqual(await item('mode view'), { enabled: true, checked: true });
   assert.equal((await item('prev')).enabled, false);
+  await menu('new');
+  await until(() => !viewer.cur);
+  assert.equal((await item('prev')).enabled, true);
+  await menu('close');
+  await settled('Night light');
+});
+
+test('the menu leaves plain letters to the page', async () => {
+  const loose = await app.evaluate(({ Menu }) => {
+    const all = (m) => m.items.flatMap((i) => (i.submenu ? all(i.submenu) : [i]));
+    return all(Menu.getApplicationMenu())
+      .filter((i) => i.accelerator && !/Cmd|Command|Ctrl|Control|Alt|^F\d+$/.test(i.accelerator))
+      .map((i) => [i.label, i.registerAccelerator]);
+  });
+  if (process.platform === 'darwin') assert.deepEqual(loose, []);
+  else assert.ok(loose.length > 5 && loose.every(([, taken]) => !taken));
 });
 
 test('the schematic agrees with the netlist from KiCad', async () => {
