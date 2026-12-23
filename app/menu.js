@@ -157,7 +157,10 @@ export function buildMenu({ send, act, recents }) {
         key('side', 'Side Panel', 'P', { type: 'checkbox' }),
         item('inch', 'Inches', undefined, { type: 'checkbox' }),
         line,
-        { role: 'togglefullscreen' },
+        // as a built-in role, macOS would list this one twice
+        mac
+          ? { label: 'Toggle Full Screen', accelerator: 'Ctrl+Cmd+F', click: () => act.full() }
+          : { role: 'togglefullscreen' },
         ...(app.isPackaged ? [] : [line, { role: 'reload' }, { role: 'toggleDevTools' }]),
       ],
     },

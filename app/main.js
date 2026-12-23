@@ -93,6 +93,7 @@ const act = {
     menus();
     win?.webContents.send('do', 'recents');
   },
+  full: () => win?.setFullScreen(!win.isFullScreen()),
   close: () => (page.tabs ? win?.webContents.send('do', 'close') : win?.close()),
   library: async () => {
     show();
@@ -305,7 +306,7 @@ function answers() {
     shell.showItemInFolder(p); // a program inside a project is shown, never started
     return '';
   });
-  answer('full', () => win.setFullScreen(!win.isFullScreen()));
+  answer('full', () => act.full());
   answer('menu', () => menu.popup({ window: win }));
   ipcMain.on('tell', (e, s) => {
     if (e.senderFrame?.url !== PAGE) return;

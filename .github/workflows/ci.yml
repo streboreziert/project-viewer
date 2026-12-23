@@ -119,5 +119,5 @@ jobs:
         run: |
           # the part of the changelog that belongs to this version
           awk -v v="## ${TAG#v} " 'index($0, v) == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
-          cat docs/download.md >> notes.md
+          (echo; cat docs/download.md) >> notes.md
           gh release create "$TAG" files/* --title "Project Viewer ${TAG#v}" --notes-file notes.md --verify-tag
