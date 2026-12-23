@@ -32,8 +32,10 @@ export class State {
     }
   }
   remember({ root, title, pic }) {
-    const old = this.data.recents.filter((r) => r.root !== root);
-    this.data.recents = [{ root, title, pic, at: Date.now() }, ...old].slice(0, KEEP);
+    const all = this.data.recents;
+    const last = all.find((r) => r.root === root);
+    const now = { root, title, pic: pic || last?.pic || null, at: Date.now() };
+    this.data.recents = [now, ...all.filter((r) => r !== last)].slice(0, KEEP);
     this.save();
   }
   forget(root) {

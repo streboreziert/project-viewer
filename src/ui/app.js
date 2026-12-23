@@ -1485,7 +1485,10 @@ class App {
       if (P === this.cur) this.show(P, [doc], { first: true });
     }
     this.boardModels(P, doc, f);
-    if (!P.shared) setTimeout(() => this.remember(P, f), 1500);
+    if (!P.shared) {
+      this.keep(P, f, null);
+      setTimeout(() => this.remember(P, f), 1500);
+    }
   }
   show(P, docs, o = {}) {
     if (P === this.cur) this.shift();
@@ -1774,9 +1777,10 @@ class App {
 
   // ---- recent projects ----
   async remember(P, f, n = 0) {
-    if (!P.model || P !== this.cur || this.mode !== 'view') return;
-    if (this.vp.ticks.size && n < 12) {
-      setTimeout(() => this.remember(P, f, n + 1), 700);
+    if (!P.model || !this.tabs.includes(P)) return;
+    // the picture waits until the project stands still in plain view
+    if (P !== this.cur || this.mode !== 'view' || this.preview.on || this.vp.ticks.size) {
+      if (n < 60) setTimeout(() => this.remember(P, f, n + 1), 1000);
       return;
     }
     const c = this.vp.shot(1, {}),
@@ -1800,8 +1804,9 @@ class App {
       return;
     }
     const root = f.dir || f.handle || null;
-    const e = { title: P.title, at: Date.now(), pic, handle: root, path: f.path, name: f.name };
     const k2 = P.title;
+    const e = { title: P.title, at: Date.now(), pic, handle: root, path: f.path, name: f.name };
+    if (!pic) e.pic = (await store.get('recent', k2))?.pic || null;
     try {
       await store.put('recent', k2, e);
     } catch {

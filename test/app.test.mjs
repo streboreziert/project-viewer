@@ -222,8 +222,9 @@ solid('both samples open from the start page', async () => {
 });
 
 solid('remembers projects and nothing went wrong on the way', async () => {
-  const roots = (await run(() => desk.recents())).map((r) => r.root);
-  assert.ok(roots.includes(project));
+  const recent = await run(() => desk.recents());
+  assert.ok(recent.some((r) => r.root === project && r.there));
+  assert.ok(recent.some((r) => r.root === at('part.stl')));
   assert.deepEqual(
     wrong.filter((w) => !/status of 404|ERR_BLOCKED|Content Security Policy/.test(w)),
     [],
