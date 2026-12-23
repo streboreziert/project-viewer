@@ -34,3 +34,8 @@ Guidelines:
 - A new reader gets a test in `test/readers.test.mjs` that checks sizes, volumes or connections, not only that it ran.
 - When a file cannot be read, say what to do next in plain words.
 - When the viewer guesses, it says so.
+
+## Releasing
+
+Set the version in `package.json`, describe it in `CHANGELOG.md`, and run the CI workflow by hand with "Publish a release"
+ticked. It packs and tests the apps on macOS, Windows and Linux, then publishes them.
