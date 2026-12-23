@@ -17,6 +17,7 @@ const block = made.box([0, 0, 0], [20, 12, 5]);
 
 let app;
 let page;
+let flat; // a machine without 3D graphics, as GitHub's Intel Macs are
 const wrong = [];
 const run = (f, a) => page.evaluate(f, a);
 const until = (f, a) => page.waitForFunction(f, a, { timeout: 90000 });
@@ -40,6 +41,9 @@ const answer = (kind, file) =>
     [kind, file],
   );
 
+/** A test that needs the 3D view. */
+const solid = (name, f) => test(name, (t) => (flat ? t.skip('no 3D graphics on this machine') : f()));
+
 before(async () => {
   fs.cpSync(path.join(root, 'samples/Night light'), project, { recursive: true });
   // a library with one part in it, the way KiCad lays them out
@@ -60,13 +64,16 @@ before(async () => {
   page = await app.firstWindow();
   page.on('pageerror', (e) => wrong.push(String(e)));
   page.on('console', (m) => m.type() === 'error' && wrong.push(m.text()));
+  await until(() => globalThis.viewer);
+  flat = await run(() => !viewer.vp);
+  assert.ok(!flat || process.platform === 'darwin', 'there are no 3D graphics here');
 });
 after(async () => {
   await app?.close();
   fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5 });
 });
 
-test('opens the folder it was started with', async () => {
+solid('opens the folder it was started with', async () => {
   await settled('Night light');
   const now = await run(() => ({
     parts: viewer.model.parts.length,
@@ -83,12 +90,12 @@ test('opens the folder it was started with', async () => {
   ]);
 });
 
-test('takes real parts from the KiCad library by itself', async () => {
+solid('takes real parts from the KiCad library by itself', async () => {
   await until(() => viewer.model.parts.filter((p) => /^R\d/.test(p.name)).every((p) => !p.d.guess));
   assert.equal(await run(() => viewer.model.parts.find((p) => p.name === 'U1').d.guess), true);
 });
 
-test('menus follow what is open', async () => {
+solid('menus follow what is open', async () => {
   assert.deepEqual(await item('mode sch'), { enabled: true, checked: false });
   assert.deepEqual(await item('mode view'), { enabled: true, checked: true });
   assert.equal((await item('prev')).enabled, false);
@@ -110,7 +117,7 @@ test('the menu leaves plain letters to the page', async () => {
   else assert.ok(loose.length > 5 && loose.every(([, taken]) => !taken));
 });
 
-test('the schematic agrees with the netlist from KiCad', async () => {
+solid('the schematic agrees with the netlist from KiCad', async () => {
   await menu('mode sch');
   await until(() => viewer.preview.view);
   const nets = await run(() => {
@@ -150,10 +157,11 @@ test('reads only what was opened and never the network', async () => {
     ],
     [secret, project],
   );
-  assert.deepEqual(got, [404, 404, null, 200, 'blocked', 'undefined']);
+  // without 3D graphics the project was never opened, so nothing in it can be read either
+  assert.deepEqual(got, [404, 404, null, flat ? 404 : 200, 'blocked', 'undefined']);
 });
 
-test('sees files that come and go in the folder', async () => {
+solid('sees files that come and go in the folder', async () => {
   fs.writeFileSync(path.join(project, 'knob.stl'), made.stl(block));
   fs.rmSync(path.join(project, 'firmware'), { recursive: true });
   await run(() => dispatchEvent(new Event('focus')));
@@ -162,7 +170,7 @@ test('sees files that come and go in the folder', async () => {
   );
 });
 
-test('saves the board as STL and opens it again', async () => {
+solid('saves the board as STL and opens it again', async () => {
   const out = at('board.stl');
   await answer('save', out);
   await menu('stl');
@@ -180,7 +188,7 @@ test('saves the board as STL and opens it again', async () => {
   assert.ok(Math.abs(w - 52) < 1.5 && Math.abs(d - 52) < 1.5, `${w} by ${d}`);
 });
 
-test('a changed file shows as a new version', async () => {
+solid('a changed file shows as a new version', async () => {
   const part = at('part.stl');
   fs.writeFileSync(part, made.stl(block));
   await app.evaluate(({ app: a }, p) => a.emit('open-file', { preventDefault() {} }, p), part);
@@ -191,7 +199,7 @@ test('a changed file shows as a new version', async () => {
   assert.ok(Math.abs((await size())[0] - 40) < 0.01);
 });
 
-test('a second start hands its project to this window', async () => {
+solid('a second start hands its project to this window', async () => {
   await app.evaluate(
     ({ app: a }, [bin, p]) => a.emit('second-instance', {}, [bin, '--flag', p], '/'),
     [process.execPath, path.join(root, 'test/files/Night light gerbers.zip')],
@@ -201,7 +209,7 @@ test('a second start hands its project to this window', async () => {
   assert.equal(await run(() => viewer.tabs.length), 4);
 });
 
-test('both samples open from the start page', async () => {
+solid('both samples open from the start page', async () => {
   for (const [button, title, parts] of [
     ['the night light', 'Night light', 17],
     ['the coil winder', 'Coil winder', 24],
@@ -213,7 +221,7 @@ test('both samples open from the start page', async () => {
   }
 });
 
-test('remembers projects and nothing went wrong on the way', async () => {
+solid('remembers projects and nothing went wrong on the way', async () => {
   const roots = (await run(() => desk.recents())).map((r) => r.root);
   assert.ok(roots.includes(project));
   assert.deepEqual(
