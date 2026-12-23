@@ -156,7 +156,10 @@ export function buildMenu({ send, act, recents }) {
         line,
         key('side', 'Side Panel', 'P', { type: 'checkbox' }),
         item('inch', 'Inches', undefined, { type: 'checkbox' }),
-        ...(mac ? [] : [line, { role: 'togglefullscreen' }]), // macOS puts its own full screen item here
+        // macOS adds its own full screen item here. The hidden one keeps the older keys working.
+        ...(mac
+          ? [{ label: 'Full Screen', accelerator: 'Ctrl+Cmd+F', visible: false, click: () => act.full() }]
+          : [line, { role: 'togglefullscreen' }]),
         ...(app.isPackaged ? [] : [line, { role: 'reload' }, { role: 'toggleDevTools' }]),
       ],
     },
