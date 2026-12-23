@@ -57,8 +57,9 @@ Open files are checked every second or two for a new date and size. A change is 
 board whose nets are compared pin by pin with KiCad's own netlist. The second starts the real app in a real window,
 opens projects, saves from them and changes files under them. It also tries to read a file outside the opened folder and
 to reach the network, and passes when both fail. GitHub runs both on Windows and Linux for every change. It runs
-them on a Mac too, but that machine has no 3D graphics, so there the second set only checks that the app starts, keeps
-to its bounds and has the right menus.
+them on an Intel Mac too, but that machine has no 3D graphics, so there the second set only checks that the app starts,
+keeps to its bounds and has the right menus. The packed app for a release is also tried on an Apple chip, whenever
+GitHub has one free.
 
 Safari and Firefox are not part of that. The HTML file is tested in Chromium.
 
