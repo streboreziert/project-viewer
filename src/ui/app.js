@@ -62,6 +62,8 @@ class App {
       this.vp = new Viewport(this.stage);
     } catch (e) {
       console.error(e);
+      this.nav.style.visibility = 'hidden';
+      this.top.replaceChildren();
       clear(this.stage).append(
         h(
           'div.start',
@@ -69,8 +71,14 @@ class App {
           h(
             'div',
             null,
-            h('h1', null, '3D graphics are turned off'),
-            h('p', null, 'Turn on hardware acceleration in your browser settings, then open this page again.'),
+            h('h1', null, desk ? 'No 3D graphics' : '3D graphics are turned off'),
+            h(
+              'p',
+              null,
+              desk
+                ? 'The app could not reach the graphics of this computer. Quit it and open it again.'
+                : 'Turn on hardware acceleration in your browser settings, then open this page again.',
+            ),
           ),
         ),
       );

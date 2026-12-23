@@ -2,6 +2,7 @@
 import { toast } from './dom.js';
 
 export const desk = globalThis.desk || null;
+if (desk) document.documentElement.dataset.desk = desk.platform; // room for the window's own buttons
 export const FILES = !desk
   ? ''
   : desk.platform === 'darwin'
@@ -22,7 +23,6 @@ export class Desk {
   constructor(app) {
     this.app = app;
     const root = document.documentElement;
-    root.dataset.desk = desk.platform;
     desk.on('open', (pkg) => app.fromDesk(pkg, pkg.add));
     desk.on('walk', (n) => n > 60 && app.busyStage(`${n} files so far`));
     desk.on('window', (w) => root.toggleAttribute('data-full', w.full));
