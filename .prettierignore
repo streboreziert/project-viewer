@@ -1,0 +1,7 @@
+dist
+release
+samples
+licenses
+package-lock.json
+assets/icon.svg
+src/worker/hershey.js

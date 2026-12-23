@@ -1,0 +1,53 @@
+{
+  "name": "project-viewer",
+  "productName": "Project Viewer",
+  "version": "1.0.0",
+  "description": "Drop in any hardware project and look at it: CAD models, KiCad boards and schematics, Gerber sets, DXF and G code",
+  "keywords": [
+    "3d-viewer",
+    "step",
+    "stl",
+    "kicad",
+    "gerber",
+    "cad",
+    "pcb",
+    "electron",
+    "hardware"
+  ],
+  "license": "MIT",
+  "author": "Roberts Treize",
+  "homepage": "https://github.com/streboreziert/project-viewer",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/streboreziert/project-viewer.git"
+  },
+  "private": true,
+  "type": "module",
+  "main": "app/main.js",
+  "desktopName": "project-viewer.desktop",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "check": "prettier --check .",
+    "format": "prettier --write .",
+    "dist": "npm run build && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "earcut": "^3.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "fzstd": "^0.1.1",
+    "occt-import-js": "^0.0.23",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "three": "^0.188.0",
+    "three-mesh-bvh": "^0.10.1"
+  }
+}

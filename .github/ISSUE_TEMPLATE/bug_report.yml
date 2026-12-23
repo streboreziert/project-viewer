@@ -1,0 +1,32 @@
+name: Something is wrong
+description: A file does not open, shows wrong, or the app misbehaves
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, and what you saw instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: File format, and the program that made it
+      placeholder: e.g. STEP from Fusion, a board from KiCad 9
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are you using it?
+      options:
+        - Mac app
+        - Windows app
+        - Linux app
+        - HTML file in a browser
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: A file that shows it
+      description: Drag it in here if you may share it. GitHub takes zips.

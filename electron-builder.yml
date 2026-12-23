@@ -1,0 +1,85 @@
+# How the desktop apps are packed. Nothing from node_modules goes in, the page already holds all it needs.
+appId: com.robertstreize.projectviewer
+productName: Project Viewer
+copyright: Copyright © 2026 Roberts Treize
+directories:
+  output: release
+  buildResources: assets
+files:
+  - app/**
+  - dist/viewer.html
+  - assets/icon.png
+  - LICENSE
+  - THIRD_PARTY.md
+  - licenses/**
+  - '!node_modules'
+asar: true
+npmRebuild: false
+publish: null
+electronLanguages: [en, en-US]
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+artifactName: Project-Viewer-${version}-${os}-${arch}.${ext}
+
+mac:
+  category: public.app-category.developer-tools
+  icon: assets/icon.png
+  target:
+    - { target: dmg, arch: [arm64, x64] }
+    - { target: zip, arch: [arm64, x64] }
+  # signed on the machine that builds it and not sent to Apple, the readme says how to open it the first time
+  identity: '-'
+  hardenedRuntime: false
+  notarize: false
+  darkModeSupport: true
+  extendInfo:
+    NSDesktopFolderUsageDescription: To open the project you chose.
+    NSDocumentsFolderUsageDescription: To open the project you chose.
+    NSDownloadsFolderUsageDescription: To open the project you chose.
+    # what can be opened with it, without taking any file type away from another program
+    CFBundleDocumentTypes:
+      - CFBundleTypeName: Folder
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        LSItemContentTypes: [public.folder]
+      - CFBundleTypeName: 3D model
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        CFBundleTypeExtensions:
+          [step, stp, stpz, iges, igs, brep, brp, fcstd, stl, 3mf, obj, ply, wrl, glb, gltf, fbx, dae]
+      - CFBundleTypeName: KiCad project
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        CFBundleTypeExtensions: [kicad_pcb, kicad_sch]
+      - CFBundleTypeName: Drawing or toolpath
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        CFBundleTypeExtensions: [dxf, gbr, ger, gtl, gbl, gts, gbs, gto, gbo, gko, drl, xln, gcode, gco, nc, ngc, tap]
+      - CFBundleTypeName: Zipped project
+        CFBundleTypeRole: Viewer
+        LSHandlerRank: Alternate
+        CFBundleTypeExtensions: [zip]
+dmg:
+  title: Project Viewer
+  window: { width: 540, height: 360 }
+  contents:
+    - { x: 150, y: 170 }
+    - { x: 390, y: 170, type: link, path: /Applications }
+
+win:
+  icon: assets/icon.png
+  target:
+    - { target: nsis, arch: [x64] }
+nsis:
+  oneClick: true
+  perMachine: false
+  artifactName: Project-Viewer-${version}-win-setup.${ext}
+
+linux:
+  icon: assets/icon.png
+  category: Development
+  synopsis: Look at any hardware project
+  syncDesktopName: true
+  target:
+    - { target: AppImage, arch: [x64] }

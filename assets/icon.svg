@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="back" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2b2f31"/><stop offset="1" stop-color="#121415"/></linearGradient>
+    <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="186"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#back)"/>
+    <g transform="matrix(0.8660 .5 -0.8660 .5 512 700)" fill="none">
+      <path d="M-666 -760V760M-760 -666H760M-592 -760V760M-760 -592H760M-518 -760V760M-760 -518H760M-444 -760V760M-760 -444H760M-370 -760V760M-760 -370H760M-296 -760V760M-760 -296H760M-222 -760V760M-760 -222H760M-148 -760V760M-760 -148H760M-74 -760V760M-760 -74H760M74 -760V760M-760 74H760M148 -760V760M-760 148H760M222 -760V760M-760 222H760M296 -760V760M-760 296H760M370 -760V760M-760 370H760M444 -760V760M-760 444H760M518 -760V760M-760 518H760M592 -760V760M-760 592H760M666 -760V760M-760 666H760" stroke="#fff" stroke-opacity=".075" stroke-width="4"/>
+      <path d="M0 -760V760M-760 0H760" stroke="#d4613a" stroke-width="9"/>
+    </g>
+  </g>
+  <path d="M265 352V716M759 352V716" stroke="#e9e5da" stroke-opacity=".5" stroke-width="5" stroke-dasharray="3 15" stroke-linecap="round" fill="none"/>
+
+  <linearGradient id="w668" gradientUnits="userSpaceOnUse" x1="256.5" x2="767.5" y1="0" y2="0">
+    <stop offset="0" stop-color="#a8472a"/><stop offset=".46" stop-color="#a8472a"/><stop offset=".54" stop-color="#8a3820"/><stop offset="1" stop-color="#8a3820"/>
+  </linearGradient>
+  <clipPath id="c668"><rect x="-161" y="-161" width="322" height="322" rx="46" transform="matrix(0.8660 .5 -0.8660 .5 512 714)" /><rect x="256.5" y="668" width="511" height="46"/></clipPath>
+  <rect x="256.5" y="507" width="511" height="368" fill="url(#w668)" clip-path="url(#c668)"/>
+  <rect x="-161" y="-161" width="322" height="322" rx="46" transform="matrix(0.8660 .5 -0.8660 .5 512 668)" fill="#d96a40" stroke="#f0a283" stroke-width="5"/>
+  <g transform="matrix(0.8660 .5 -0.8660 .5 512 668)"></g>
+
+  <linearGradient id="w510" gradientUnits="userSpaceOnUse" x1="256.5" x2="767.5" y1="0" y2="0">
+    <stop offset="0" stop-color="#1f5a40"/><stop offset=".46" stop-color="#1f5a40"/><stop offset=".54" stop-color="#184833"/><stop offset="1" stop-color="#184833"/>
+  </linearGradient>
+  <clipPath id="c510"><rect x="-161" y="-161" width="322" height="322" rx="46" transform="matrix(0.8660 .5 -0.8660 .5 512 536)" /><rect x="256.5" y="510" width="511" height="26"/></clipPath>
+  <rect x="256.5" y="349" width="511" height="348" fill="url(#w510)" clip-path="url(#c510)"/>
+  <rect x="-161" y="-161" width="322" height="322" rx="46" transform="matrix(0.8660 .5 -0.8660 .5 512 510)" fill="#2f7a58" stroke="#8fd0b0" stroke-width="5"/>
+  <g transform="matrix(0.8660 .5 -0.8660 .5 512 510)"><g fill="none" stroke="#e3bd6a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M54 76H-30L-54 52H-122M54 112H-88M76 54V-30L52 -54V-122M112 54V-88"/></g>
+    <g fill="#e3bd6a"><circle cx="-122" cy="52" r="11"/><circle cx="-88" cy="112" r="11"/><circle cx="52" cy="-122" r="11"/><circle cx="112" cy="-88" r="11"/></g>
+    <rect x="50" y="50" width="88" height="88" rx="9" fill="#15181a"/></g>
+
+  <linearGradient id="w330" gradientUnits="userSpaceOnUse" x1="256.5" x2="767.5" y1="0" y2="0">
+    <stop offset="0" stop-color="#c4c0b2"/><stop offset=".46" stop-color="#c4c0b2"/><stop offset=".54" stop-color="#a5a193"/><stop offset="1" stop-color="#a5a193"/>
+  </linearGradient>
+  <clipPath id="c330"><rect x="-161" y="-161" width="322" height="322" rx="46" transform="matrix(0.8660 .5 -0.8660 .5 512 376)" /><rect x="256.5" y="330" width="511" height="46"/></clipPath>
+  <rect x="256.5" y="169" width="511" height="368" fill="url(#w330)" clip-path="url(#c330)"/>
+  <rect x="-161" y="-161" width="322" height="322" rx="46" transform="matrix(0.8660 .5 -0.8660 .5 512 330)" fill="#efece2" stroke="#ffffff" stroke-width="5"/>
+  <g transform="matrix(0.8660 .5 -0.8660 .5 512 330)"><circle r="74" fill="#c9c5b8"/><circle r="74" fill="none" stroke="#a5a193" stroke-width="8"/>
+    <circle cx="-108" cy="-108" r="17" fill="#8c887b"/><circle cx="108" cy="-108" r="17" fill="#8c887b"/><circle cx="108" cy="108" r="17" fill="#8c887b"/><circle cx="-108" cy="108" r="17" fill="#8c887b"/></g>
+</svg>

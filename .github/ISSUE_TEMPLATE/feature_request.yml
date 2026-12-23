@@ -1,0 +1,11 @@
+name: Idea or format request
+description: Suggest an improvement or a file format
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a format, name the program that writes it and link an example if you have one.
+    validations:
+      required: true

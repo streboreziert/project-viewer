@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.step linguist-vendored
+*.kicad_* linguist-vendored
